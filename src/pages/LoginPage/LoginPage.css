@@ -1,0 +1,25 @@
+.page-header {
+  margin-bottom: 32px;
+}
+
+.page-subtitle {
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  max-width: 250px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.form-inputs {
+  flex-grow: 1;
+}
+
+.login-action {
+  margin-top: auto;
+  padding-top: 20px;
+}

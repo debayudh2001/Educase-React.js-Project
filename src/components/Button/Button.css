@@ -1,0 +1,43 @@
+.custom-btn {
+  width: 100%;
+  padding: 14px var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.custom-btn:active {
+  opacity: 0.8;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:active {
+  background-color: var(--primary-color-hover);
+}
+
+.btn-secondary {
+  background-color: var(--secondary-color);
+  color: var(--text-main);
+}
+
+.btn-secondary:active {
+  background-color: var(--secondary-color-hover);
+}
+
+.btn-disabled {
+  background-color: #cbcbfa; /* Faded primary color as seen in Login disabled state */
+  color: white;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
