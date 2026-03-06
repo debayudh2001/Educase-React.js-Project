@@ -23,3 +23,30 @@
   margin-top: auto;
   padding-top: 20px;
 }
+
+.auth-switch {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.auth-link {
+  color: var(--primary-color);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+.form-global-error {
+  color: var(--error-color);
+  background-color: rgba(255, 59, 48, 0.1);
+  padding: 10px;
+  border-radius: var(--border-radius-md);
+  margin-bottom: 16px;
+  font-size: 14px;
+  text-align: center;
+}

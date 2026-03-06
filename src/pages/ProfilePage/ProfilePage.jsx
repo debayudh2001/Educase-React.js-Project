@@ -1,7 +1,25 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import Button from '../../components/Button/Button';
 import './ProfilePage.css';
 
 const ProfilePage = () => {
+  const navigate = useNavigate();
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const accountInfo = localStorage.getItem('accountInfo');
+    if (!accountInfo) {
+      navigate('/login');
+    } else {
+      setUser(JSON.parse(accountInfo));
+    }
+  }, [navigate]);
+
+  if (!user) {
+    return null; // Or a loading spinner
+  }
+
   return (
     <div className="profile-page-container">
       <div className="profile-header">
@@ -12,7 +30,7 @@ const ProfilePage = () => {
         <div className="profile-user-info">
           <div className="avatar-container">
             <img 
-              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80" 
+              src="https://www.gravatar.com/avatar/00000000000000000000000000000000?s=150&d=mp&r=g" 
               alt="User Avatar" 
               className="user-avatar"
             />
@@ -25,8 +43,8 @@ const ProfilePage = () => {
           </div>
           
           <div className="user-details">
-            <h3 className="user-name">Marry Doe</h3>
-            <p className="user-email">Marry@Gmail.Com</p>
+            <h3 className="user-name">{user.fullName}</h3>
+            <p className="user-email">{user.email}</p>
           </div>
         </div>
         
@@ -37,6 +55,18 @@ const ProfilePage = () => {
         </div>
         
         <div className="dashed-divider"></div>
+
+        <div style={{ marginTop: '24px' }}>
+          <Button 
+            variant="danger-light" 
+            onClick={() => {
+              localStorage.removeItem('accountInfo');
+              navigate('/login');
+            }}
+          >
+            Logout
+          </Button>
+        </div>
       </div>
     </div>
   );

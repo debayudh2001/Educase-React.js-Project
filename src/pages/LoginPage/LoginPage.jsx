@@ -8,21 +8,41 @@ const LoginPage = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [errors, setErrors] = useState({});
+
+  const validate = () => {
+    const newErrors = {};
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email) {
+      newErrors.email = 'Email is required';
+    } else if (!emailRegex.test(email)) {
+      newErrors.email = 'Enter a valid email address';
+    }
+
+    if (!password) {
+      newErrors.password = 'Password is required';
+    } else if (password.length < 6) {
+      newErrors.password = 'Password must be at least 6 characters';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleLogin = (e) => {
     e.preventDefault();
-    if (email && password) {
-      const accountInfo = JSON.parse(localStorage.getItem('accountInfo'))
+    if (validate()) {
+      const accountInfo = JSON.parse(localStorage.getItem('accountInfo'));
       if(accountInfo){
         if(email === accountInfo.email && password === accountInfo.password){
           navigate('/profile');
         }
         else{
-          alert("Invalid Credentials")
+          setErrors({ form: "Invalid email or password", email: " ", password: " " });
         }
       }
       else{
-        alert("No Account Found")
+        setErrors({ form: "No account found. Please sign up." });
       }
     }
   };
@@ -40,12 +60,17 @@ const LoginPage = () => {
       
       <form className="login-form" onSubmit={handleLogin}>
         <div className="form-inputs">
+          {errors.form && <div className="form-global-error">{errors.form}</div>}
           <InputField
             label="Email Address"
-            type="email"
+            type="text"
             placeholder="Enter email address"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setErrors({ ...errors, email: null, form: null });
+            }}
+            error={errors.email}
           />
           
           <InputField
@@ -53,7 +78,11 @@ const LoginPage = () => {
             type="password"
             placeholder="Enter password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              setErrors({ ...errors, password: null, form: null });
+            }}
+            error={errors.password}
           />
         </div>
         
@@ -65,6 +94,9 @@ const LoginPage = () => {
           >
             Login
           </Button>
+          <div className="auth-switch">
+            New here? <span onClick={() => navigate('/signup')} className="auth-link">Sign Up</span>
+          </div>
         </div>
       </form>
     </div>

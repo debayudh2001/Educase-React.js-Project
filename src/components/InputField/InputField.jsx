@@ -1,11 +1,11 @@
 import React from 'react';
 import './InputField.css';
 
-const InputField = ({ label, type = 'text', placeholder, value, onChange, name, required = false, isFocused = false }) => {
+const InputField = ({ label, type = 'text', placeholder, value, onChange, name, required = false, isFocused = false, error }) => {
   return (
     <div className="input-container">
-      <fieldset className={`input-fieldset ${isFocused ? 'focused' : ''}`}>
-        <legend className="input-legend">
+      <fieldset className={`input-fieldset ${isFocused ? 'focused' : ''} ${error ? 'has-error' : ''}`}>
+        <legend className={`input-legend ${error ? 'has-error' : ''}`}>
           {label} {required && <span className="required-asterisk">*</span>}
         </legend>
         <input
@@ -18,6 +18,7 @@ const InputField = ({ label, type = 'text', placeholder, value, onChange, name, 
           required={required}
         />
       </fieldset>
+      {error && <span className="input-error-msg">{error}</span>}
     </div>
   );
 };

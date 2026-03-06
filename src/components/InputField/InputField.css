@@ -44,3 +44,19 @@
   color: #a0a0a0;
   font-weight: 400;
 }
+
+.input-fieldset.has-error {
+  border-color: var(--error-color);
+}
+
+.input-legend.has-error {
+  color: var(--error-color);
+}
+
+.input-error-msg {
+  color: var(--error-color);
+  font-size: 11px;
+  position: absolute;
+  bottom: -16px;
+  left: 4px;
+}

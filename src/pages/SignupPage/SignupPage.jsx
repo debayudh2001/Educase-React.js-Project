@@ -14,6 +14,27 @@ const SignupPage = () => {
     company: '',
     isAgency: 'yes' // default checked
   });
+  const [errors, setErrors] = useState({});
+
+  const validate = () => {
+    const newErrors = {};
+    if (!formData.fullName.trim() || formData.fullName.length < 3) {
+      newErrors.fullName = 'Full Name must be at least 3 characters.';
+    }
+    const phoneRegex = /^\d{10}$/;
+    if (!phoneRegex.test(formData.phone)) {
+      newErrors.phone = 'Enter a valid 10-digit phone number.';
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      newErrors.email = 'Enter a valid email address.';
+    }
+    if (formData.password.length < 6) {
+      newErrors.password = 'Password must be at least 6 characters.';
+    }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -21,13 +42,17 @@ const SignupPage = () => {
       ...formData,
       [name]: value
     });
+    // Clear field error on change
+    if (errors[name]) {
+      setErrors({ ...errors, [name]: null });
+    }
   };
 
   const handleSignup = (e) => {
     e.preventDefault();
-    if (formData.fullName && formData.phone && formData.email && formData.password) {
-      localStorage.setItem('accountInfo', JSON.stringify(formData))
-      navigate('/login');
+    if (validate()) {
+      localStorage.setItem('accountInfo', JSON.stringify(formData));
+      navigate('/profile');
     }
   };
 
@@ -46,6 +71,7 @@ const SignupPage = () => {
             value={formData.fullName}
             onChange={handleChange}
             required={true}
+            error={errors.fullName}
           />
           
           <InputField
@@ -56,16 +82,18 @@ const SignupPage = () => {
             value={formData.phone}
             onChange={handleChange}
             required={true}
+            error={errors.phone}
           />
           
           <InputField
             label="Email address"
             name="email"
-            type="email"
+            type="text"
             placeholder="Enter Email Address"
             value={formData.email}
             onChange={handleChange}
             required={true}
+            error={errors.email}
           />
           
           <InputField
@@ -76,6 +104,7 @@ const SignupPage = () => {
             value={formData.password}
             onChange={handleChange}
             required={true}
+            error={errors.password}
           />
           
           <InputField
@@ -121,6 +150,9 @@ const SignupPage = () => {
           <Button type="submit" variant="primary">
             Create Account
           </Button>
+          <div className="auth-switch">
+            Already have an account? <span onClick={() => navigate('/login')} className="auth-link">Login</span>
+          </div>
         </div>
       </form>
     </div>

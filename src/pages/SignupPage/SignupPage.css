@@ -99,3 +99,20 @@
   padding-top: 20px;
   border-top: 1px solid rgba(0,0,0,0.05); /* very subtle separation if scrolling */
 }
+
+.auth-switch {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.auth-link {
+  color: var(--primary-color);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
